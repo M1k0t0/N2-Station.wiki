@@ -224,7 +224,7 @@ POST `/api/auth/register` - 注册用户
 ```
 data:{
     "email": "邮箱",
-    "name": "账户名",
+    "user": "账户名",
     "pass": "密码（原文）"
 }
 ```
@@ -239,6 +239,9 @@ data:{
 POST `/api/auth/getToken` - 获取Token（登录）
 ```
 data:{
+    "email": "邮箱",    // 三
+    "user": "账户名",   // 选
+    "id": "uuid"       // 一
     “key”: “md5(md5(密码))”
 }
 ```
