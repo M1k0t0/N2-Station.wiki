@@ -1,33 +1,33 @@
 # N2 Station API
 分为三个大类，`INFO`,`USER`,`AUTH`, 下方是对于接口的详细说明。
 
-### INFO    
+### INFO
 > /api/info
 
 * GET `/api/info/room` - 返回json格式的房间列表
 
 ```
 {
-	“流名称”:{
-		“title”: “房间标题”,
-		“desc”: “房间描述”,
-		“image”: ”图片url”,
-		“tag”: [
-			{
-				“id”: ”tag的id”, 
-				“type”: “tag的内容”,
-				”room_num“: “同样tag的房间数”
-			},
-			{ ... } 
-		],
-		“state”: “几个状态 暂定open / close”, 
-		“user”: {
-			“id”: “用户uuid”,
-			”name”: “用户名”
-		}
-	},
-	“流名称”: { ... },
-	“action”: “getRoomList”
+    “流名称”:{
+        “title”: “房间标题”,
+        “desc”: “房间描述”,
+        “image”: ”图片url”,
+        “tag”: [
+                {
+                “id”: ”tag的id”,
+                “type”: “tag的内容”,
+                ”room_num“: “同样tag的房间数”
+                },
+                { ... }
+                ],
+        “status”: “几个状态 暂定open / close”,
+        “user”: {
+            “id”: “用户uuid”,
+            ”name”: “用户名”
+        }
+    },
+    “流名称”: { ... },
+    “action”: “getRoomList”
 }
 ```
 
@@ -37,23 +37,23 @@ data: { “id”: “流名称” }
 ```
 ```
 {
-	“title”: “房间标题”,
-	“desc”: “房间描述”,
-	“image”: “图片url”,
-	“tag”: [
-		{
-			“id”: ”tag的id”, 
-			“type”: “tag的内容”,
-			”room_num“: “同样tag的房间数”
-		},
-		{ ... } 
-	],
-	“state”: “几个状态 暂定open / close”, 
-	“user”: {
-		“id”: “用户uuid”,
-		”name”: “用户名”
-	},
-	“action”: “searchRoom”
+    “title”: “房间标题”,
+    “desc”: “房间描述”,
+    “image”: “图片url”,
+    “tag”: [
+            {
+            “id”: ”tag的id”,
+            “type”: “tag的内容”,
+            ”room_num“: “同样tag的房间数”
+            },
+            { ... }
+            ],
+    “status”: “几个状态 暂定open / close”,
+    “user”: {
+        “id”: “用户uuid”,
+        ”name”: “用户名”
+    },
+    “action”: “searchRoom”
 }
 不存在即返回 {}
 ```
@@ -61,15 +61,15 @@ data: { “id”: “流名称” }
 GET `/api/info/tag` - 返回所有tag的信息
 ```
 {
-	data: [
-			{
-				“id”: ”tag的id”, 
-				“type”: “tag的内容”,
-				”room_num“: “同样tag的房间数”
-			},
-			{ ... } 
-	],
-	“action”: “getTagList”
+data: [
+       {
+       “id”: ”tag的id”,
+       “type”: “tag的内容”,
+       ”room_num“: “同样tag的房间数”
+       },
+       { ... }
+       ],
+    “action”: “getTagList”
 }
 ```
 
@@ -79,11 +79,11 @@ data: { “id”: “tag的id”, “type”: “tag的内容” }
 ```
 ```
 {
-	“id”: ”tag的id”, 
-	“type”: “tag的内容”,
-	”room_num“: “同样tag的房间数”,
-	“creator”: “用户uuid”,					// 仅在此处获取
-	“action”: “searchTag”
+    “id”: ”tag的id”,
+    “type”: “tag的内容”,
+    ”room_num“: “同样tag的房间数”,
+    “creator”: “用户uuid”,                    // 仅在此处获取
+    “action”: “searchTag”
 }
 不存在即返回 {}
 ```
@@ -91,15 +91,15 @@ data: { “id”: “tag的id”, “type”: “tag的内容” }
 GET `/api/info/user` - 获取用户列表
 ```
 {
-	“data”: [
-		{
-			“id”: “账号的uuid”,
-			“name”: “用户名”,
-			“email”: “邮箱”    //代替avatar
-		},
-		{ ... }
-	],
-	“action”: “getUserList”
+    “data”: [
+             {
+             “id”: “账号的uuid”,
+             “name”: “用户名”,
+             “email”: “邮箱”    //代替avatar
+             },
+             { ... }
+             ],
+    “action”: “getUserList”
 }
 ```
 
@@ -109,14 +109,14 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ```
 ```
 {
-	“id”: “账号的uuid”,
-	“name”: “用户名”,
-	“email”: “邮箱”,
-	“action”: “searchUser”
+    “id”: “账号的uuid”,
+    “name”: “用户名”,
+    “email”: “邮箱”,
+    “action”: “searchUser”
 }
 ```
 
-### USER 
+### USER
 > /api/user/
 
 > 此部分API都需要通过 Header 验证Token，如果失败返回HTTP403
@@ -125,18 +125,18 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
 ```
 {
-	“title”: “房间标题”,
-	“desc”: “房间描述”,
-	“tag”: [
-		{
-			“id”: ”tag的id”, 
-			“type”: “tag的内容”,
-			”room_num“: “同样tag的房间数”
-		},
-		{ ... } 
-	],
-	“state”: “几个状态 暂定open / close”, 
-	“action”: “getRoomList”
+    “title”: “房间标题”,
+    “desc”: “房间描述”,
+    “tag”: [
+            {
+            “id”: ”tag的id”,
+            “type”: “tag的内容”,
+            ”room_num“: “同样tag的房间数”
+            },
+            { ... }
+            ],
+    “status”: “几个状态 暂定open / close”,
+    “action”: “getRoomList”
 }
 ```
 
@@ -146,25 +146,25 @@ data: { type: “tag的内容” }
 ```
 ```
 {
-	“action”: “createTag”,
-	“status”: “暂定 0成功 -1已存在 -2未知错误”
+    “action”: “createTag”,
+    “status”: “暂定 0成功 -1已存在 -2未知错误”
 }
 ```
 
 POST `/api/user/createRoom` - 创建房间
 ```
 data: {
-	“id”: “流名称”,
-	“title”: “房间标题”,
-	“desc”: “房间描述”,
-	“image”: “图片url”,
-	“tag”: [tag的id数组]
+    “id”: “流名称”,
+    “title”: “房间标题”,
+    “desc”: “房间描述”,
+    “image”: “图片url”,
+    “tag”: [tag的id数组]
 }
 ```
 ```
 {
-	“action”: “createRoom”,
-	“status”: “暂定 0成功 -1已存在 -2已到达创建数量上限 -3未知错误”
+    “action”: “createRoom”,
+    “status”: “暂定 0成功 -1已存在 -2已到达创建数量上限 -3未知错误”
 }
 ```
 
@@ -174,8 +174,8 @@ data: { “id”: “流名称” }
 ```
 ```
 {
-	“action”: “deleteRoom”,
-	“status”: “暂定 0成功 -1房间不存在 -2未知错误”
+    “action”: “deleteRoom”,
+    “status”: “暂定 0成功 -1房间不存在 -2未知错误”
 }
 ```
 
@@ -185,8 +185,8 @@ data: { “id”: “流名称” }
 ```
 ```
 {
-	“action”: “openRoom”,
-	“status”: “暂定 0成功 -1房间不存在 -2已到达开启数量上限 -3未知错误”
+    “action”: “openRoom”,
+    “status”: “暂定 0成功 -1房间不存在 -2已到达开启数量上限 -3未知错误”
 }
 ```
 
@@ -196,8 +196,8 @@ data: { “id”: “流名称” }
 ```
 ```
 {
-	“action”: “closeRoom”,
-	“status”: “暂定 0成功 -1房间不存在 -2未知错误”
+    “action”: “closeRoom”,
+    “status”: “暂定 0成功 -1房间不存在 -2未知错误”
 }
 ```
 
@@ -207,30 +207,46 @@ data: { 要修改的项: “要修改的值” }
 ```
 ```
 {
-	“action”: “editRoom”,
-	“status”: “暂定0成功 -1存在错误”,
-	“data”: [ { “action”: “操作”, status: “原操作的返回” }, { ... } ]
+    “action”: “editRoom”,
+    “status”: “暂定0成功 -1存在错误”,
+    “data”: [ { “action”: “操作”, status: “原操作的返回” }, { ... } ]
 }
 ```
 
-### AUTH 
+### AUTH
 > /api/auth/
 
 > 密码复杂度要求？
 > 暂定8位以上 有字母+数字
 > 尽量前端验证
 
-POST `/api/auth/getToken` - 获取Token（登录）
+POST `/api/auth/register` - 注册用户
 ```
 data:{
-	“key”: “md5(用户名+md5(密码))”
+    "email": "邮箱",
+    "name": "账户名",
+    "pass": "md5(md5(密码))"
 }
 ```
 ```
 {
-	“action”: ”getToken”,
-	“status”: “暂定0成功 -1账号或密码错误 -2未知错误”
-	“token”: “”
+    "action": "register",
+    "status": "暂定0成功 -1邮箱已存在 -2用户名已存在 -3密码强度不足 -4未知错误",
+    "token": ""
+}
+```
+
+POST `/api/auth/getToken` - 获取Token（登录）
+```
+data:{
+    “key”: “md5(md5(密码))”
+}
+```
+```
+{
+    “action”: ”getToken”,
+    “status”: “暂定0成功 -1账号或密码错误 -2未知错误”
+    “token”: “”
 }
 ```
 
@@ -240,8 +256,8 @@ GET /api/auth/destroyToken - 使Token失效（登出）
 ```
 ```
 {
-	“action”: ”destroyToken”,
-	“status”: “暂定0成功 -1存在错误”
+    “action”: ”destroyToken”,
+    “status”: “暂定0成功 -1存在错误”
 }
 ```
 
@@ -250,14 +266,14 @@ POST `/api/auth/changePassword` - 更改密码
 在Header提供有效token
 
 data: {
-	“oldPass”: “md5(用户名+md5(密码))”,
-	“newPass”: “md5(用户名+md5(密码))”
+    “oldPass”: “md5(md5(密码))”,
+    “newPass”: “密码（原文）”
 }
 ```
 ```
 {
-	“action”: “changePassword”,
-	“status”: “暂定0成功 -1旧密码错误 -2未知错误”
+    “action”: “changePassword”,
+    “status”: “暂定0成功 -1旧密码错误 -2未知错误”
 }
 ```
 
