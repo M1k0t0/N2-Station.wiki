@@ -225,7 +225,7 @@ POST `/api/auth/register` - 注册用户
 data:{
     "email": "邮箱",
     "name": "账户名",
-    "pass": "md5(md5(密码))"
+    "pass": "密码（原文）"
 }
 ```
 ```
