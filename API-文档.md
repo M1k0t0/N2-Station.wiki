@@ -110,7 +110,7 @@ GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
     “desc”: “房间描述”,
     “tag”: [“tag的内容”, "...",],
     “status”: “几个状态 暂定open / close”,
-    “action”: “getRoomList”
+    “action”: “getUserRoomList”
 }
 ```
 
@@ -177,7 +177,7 @@ data: { “id”: “流名称” }
 
 POST `/api/user/editRoom` - 修改房间信息
 ```
-data: { 要修改的项: “要修改的值” }
+与 createRoom 相同
 ```
 ```
 {
@@ -225,7 +225,7 @@ data:{
 {
     “action”: ”getToken”,
     “status”: “暂定0成功 -1账号或密码错误 -2未知错误 -10参数不全”
-    “token”: “”
+    “token”: “” //或许可以不要
 }
 ```
 
