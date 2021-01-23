@@ -121,8 +121,8 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ### USER
 > /api/user/
 
-> 此部分API都需要通过 Header 验证Token，如果失败返回HTTP403
-> Header格式为 Authorization: “Token ”+token
+> 此部分API都需要通过 Cookie 验证Token，如果失败返回HTTP403
+> Cookie格式为 Authorization: <token>
 
 GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
 ```
@@ -240,12 +240,13 @@ data:{
 ```
 
 POST `/api/auth/getToken` - 获取Token（登录）
+> 将会自动把 token 写进 cookie
 ```
 data:{
     "email": "邮箱",    // 三
     "user": "账户名",   // 选
     "id": "uuid"       // 一
-    “key”: “bcrypt(密码)”
+    “key”: “明文(密码)”
 }
 ```
 ```
@@ -258,7 +259,7 @@ data:{
 
 GET /api/auth/destroyToken - 使Token失效（登出）
 ```
-在Header提供有效token
+在Cookie提供有效token
 ```
 ```
 {
@@ -269,11 +270,11 @@ GET /api/auth/destroyToken - 使Token失效（登出）
 
 POST `/api/auth/changePassword` - 更改密码
 ```
-在Header提供有效token
+在Cookie提供有效token
 
 data: {
-    “oldPass”: “bcrypt(密码)”,
-    “newPass”: “密码（原文）”
+    “oldPass”: “明文(密码)”,
+    “newPass”: “明文(原文)”
 }
 ```
 ```
