@@ -1,5 +1,6 @@
 # N2 Station API
 分为三个大类，`INFO`,`USER`,`AUTH`, 下方是对于接口的详细说明。
+*请求API时，数据提交为x-www-form-urlencoded形式*
 
 ### INFO
 > /api/info
@@ -243,7 +244,7 @@ data:{
     "email": "邮箱",    // 三
     "user": "账户名",   // 选
     "id": "uuid"       // 一
-    “key”: “md5(md5(密码))”
+    “key”: “bcrypt(密码)”
 }
 ```
 ```
@@ -270,7 +271,7 @@ POST `/api/auth/changePassword` - 更改密码
 在Header提供有效token
 
 data: {
-    “oldPass”: “md5(md5(密码))”,
+    “oldPass”: “bcrypt(密码)”,
     “newPass”: “密码（原文）”
 }
 ```
