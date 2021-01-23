@@ -14,14 +14,7 @@
         “title”: “房间标题”,
         “desc”: “房间描述”,
         “image”: ”图片url”,
-        “tag”: [
-                {
-                “id”: ”tag的id”,
-                “type”: “tag的内容”,
-                ”room_num“: “同样tag的房间数”
-                },
-                { ... }
-                ],
+        “tag”: [“tag的内容”, "...",],
         “status”: “几个状态 暂定open / close”,
         “user”: {
             “id”: “用户uuid”,
@@ -42,14 +35,7 @@ data: { “id”: “流名称” }
     “title”: “房间标题”,
     “desc”: “房间描述”,
     “image”: “图片url”,
-    “tag”: [
-            {
-            “id”: ”tag的id”,
-            “type”: “tag的内容”,
-            ”room_num“: “同样tag的房间数”
-            },
-            { ... }
-            ],
+   “tag”: [“tag的内容”, "...",],
     “status”: “几个状态 暂定open / close”,
     “user”: {
         “id”: “用户uuid”,
@@ -63,14 +49,7 @@ data: { “id”: “流名称” }
 GET `/api/info/tag` - 返回所有tag的信息
 ```
 {
-data: [
-       {
-       “id”: ”tag的id”,
-       “type”: “tag的内容”,
-       ”room_num“: “同样tag的房间数”
-       },
-       { ... }
-       ],
+data: [“tag的内容”, "...",],
     “action”: “getTagList”
 }
 ```
@@ -122,21 +101,14 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 > /api/user/
 
 > 此部分API都需要通过 Cookie 验证Token，如果失败返回HTTP403
-> Cookie格式为 Authorization: <token>
+> Cookie格式为 Authorization: token
 
 GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
 ```
 {
     “title”: “房间标题”,
     “desc”: “房间描述”,
-    “tag”: [
-            {
-            “id”: ”tag的id”,
-            “type”: “tag的内容”,
-            ”room_num“: “同样tag的房间数”
-            },
-            { ... }
-            ],
+    “tag”: [“tag的内容”, "...",],
     “status”: “几个状态 暂定open / close”,
     “action”: “getRoomList”
 }
@@ -160,7 +132,7 @@ data: {
     “title”: “房间标题”,
     “desc”: “房间描述”,
     “image”: “图片url”,
-    “tag”: [tag的id数组]
+    “tag”: [tag的数组]
 }
 ```
 ```
