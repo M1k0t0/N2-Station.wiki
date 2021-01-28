@@ -58,10 +58,10 @@ GET `/api/info/user` - 获取用户列表
 ```
 {
     “data”: [
-		{
-			“id”: “账号的uuid”,
-             “name”: “用户名”,
-             “email”: “邮箱”    //代替avatar
+        {
+	    “id”: “账号的uuid”,
+            “name”: “用户名”,
+            “email”: “邮箱”    //代替avatar
         },
         { ... }
     ],
@@ -75,9 +75,9 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ```
 ```
 {
-    “id”: “账号的uuid”,	// 三
-    “name”: “用户名”,	    // 选
-    “email”: “邮箱”,		// 一
+    “id”: “账号的uuid”,    // 三
+    “name”: “用户名”,	  // 选
+    “email”: “邮箱”,      // 一
     “action”: “searchUser”
 }
 ```
@@ -85,7 +85,7 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ### USER
 > /api/user/
 
-> 此部分API都需要通过 Cookie 验证Token，如果失败返回HTTP403
+> 此部分API都需要通过 Cookie 验证Token，如果失败返回HTTP403  
 > Cookie格式为 Authorization: token
 
 GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
@@ -164,9 +164,9 @@ POST `/api/user/editRoom` - 修改房间信息
 ### AUTH
 > /api/auth/
 
-> 密码复杂度要求？
-> 暂定8位以上 有字母+数字
-> 尽量前端验证
+> 密码复杂度要求？  
+> 暂定8位以上 有字母+数字  
+> 尽量前端验证  
 
 POST `/api/auth/register` - 注册用户
 ```
