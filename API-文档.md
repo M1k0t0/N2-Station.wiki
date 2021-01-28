@@ -58,10 +58,10 @@ GET `/api/info/user` - 获取用户列表
 ```
 {
     “data”: [
-        {
-            “id”: “账号的uuid”,
-            “name”: “用户名”,
-            “email”: “邮箱”    //代替avatar
+		{
+			“id”: “账号的uuid”,
+             “name”: “用户名”,
+             “email”: “邮箱”    //代替avatar
         },
         { ... }
     ],
@@ -75,9 +75,9 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ```
 ```
 {
-    “id”: “账号的uuid”,    // 三
-    “name”: “用户名”,	  // 选
-    “email”: “邮箱”,	  // 一
+    “id”: “账号的uuid”,	// 三
+    “name”: “用户名”,	    // 选
+    “email”: “邮箱”,		// 一
     “action”: “searchUser”
 }
 ```
@@ -85,7 +85,7 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ### USER
 > /api/user/
 
-> 此部分API都需要通过 Cookie 验证Token，如果失败返回HTTP403  
+> 此部分API都需要通过 Cookie 验证Token，如果失败返回HTTP403
 > Cookie格式为 Authorization: token
 
 GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
@@ -96,17 +96,6 @@ GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
     “tag”: [“tag的内容”, "...",],
     “status”: “几个状态 暂定open / close”,
     “action”: “getUserRoomList”
-}
-```
-
-POST `/api/user/createTag` - 创建Tag
-```
-data: { type: “tag的内容” }
-```
-```
-{
-    “action”: “createTag”,
-    “status”: “暂定 0成功 -1已存在 -2未知错误 -10参数不全”
 }
 ```
 
@@ -210,11 +199,10 @@ data:{
 {
     “action”: ”getToken”,
     “status”: “暂定0成功 -1账号或密码错误 -2未知错误 -10参数不全”
-    “token”: “” //或许可以不要
 }
 ```
 
-GET /api/auth/destroyToken - 使Token失效（登出）
+GET `/api/auth/destroyToken` - 使Token失效（登出）
 ```
 在Cookie提供有效token
 ```
@@ -230,8 +218,8 @@ POST `/api/auth/changePassword` - 更改密码
 在Cookie提供有效token
 
 data: {
-    “oldPass”: “明文(密码)”,
-    “newPass”: “明文(原文)”
+    “oldPass”: “密码(原文)”,
+    “newPass”: “密码(原文)”
 }
 ```
 ```
