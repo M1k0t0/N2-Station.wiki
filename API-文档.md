@@ -1,7 +1,7 @@
 # N2 Station API
 分为三个大类，`INFO`,`USER`,`AUTH`, 下方是对于接口的详细说明。
 
-**请求API时，数据提交为x-www-form-urlencoded形式**
+**请求API时，数据提交为json形式**
 
 ### INFO
 > /api/info
