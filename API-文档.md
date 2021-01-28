@@ -58,10 +58,10 @@ GET `/api/info/user` - 获取用户列表
 ```
 {
     “data”: [
-		{
-			“id”: “账号的uuid”,
-             “name”: “用户名”,
-             “email”: “邮箱”    //代替avatar
+        {
+            “id”: “账号的uuid”,
+            “name”: “用户名”,
+            “email”: “邮箱”    //代替avatar
         },
         { ... }
     ],
@@ -75,9 +75,9 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ```
 ```
 {
-    “id”: “账号的uuid”,	// 三
-    “name”: “用户名”,	    // 选
-    “email”: “邮箱”,		// 一
+    “id”: “账号的uuid”,    // 三
+    “name”: “用户名”,	  // 选
+    “email”: “邮箱”,	  // 一
     “action”: “searchUser”
 }
 ```
