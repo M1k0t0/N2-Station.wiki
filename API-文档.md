@@ -35,7 +35,7 @@ data: { “id”: “流名称” }
     “title”: “房间标题”,
     “desc”: “房间描述”,
     “image”: “图片url”,
-   “tag”: [“tag的内容”, "...",],
+    “tag”: [“tag的内容”, "...",],
     “status”: “几个状态 暂定open / close”,
     “user”: {
         “id”: “用户uuid”,
@@ -49,37 +49,22 @@ data: { “id”: “流名称” }
 GET `/api/info/tag` - 返回所有tag的信息
 ```
 {
-data: [“tag的内容”, "...",],
-    “action”: “getTagList”
+    "data": ["tag的内容", "...",],
+    "action": "getTagList"
 }
-```
-
-POST `/api/info/tag` - 返回特定tag的信息
-```
-data: { “id”: “tag的id”, “type”: “tag的内容” }
-```
-```
-{
-    “id”: ”tag的id”,
-    “type”: “tag的内容”,
-    ”room_num“: “同样tag的房间数”,
-    “creator”: “用户uuid”,                    // 仅在此处获取
-    “action”: “searchTag”
-}
-不存在即返回 {}
 ```
 
 GET `/api/info/user` - 获取用户列表
 ```
 {
     “data”: [
-             {
-             “id”: “账号的uuid”,
+		{
+			“id”: “账号的uuid”,
              “name”: “用户名”,
              “email”: “邮箱”    //代替avatar
-             },
-             { ... }
-             ],
+        },
+        { ... }
+    ],
     “action”: “getUserList”
 }
 ```
@@ -90,9 +75,9 @@ data: { “id”: “账号的uuid”, “name”: “用户名” }
 ```
 ```
 {
-    “id”: “账号的uuid”,
-    “name”: “用户名”,
-    “email”: “邮箱”,
+    “id”: “账号的uuid”,	// 三
+    “name”: “用户名”,	    // 选
+    “email”: “邮箱”,		// 一
     “action”: “searchUser”
 }
 ```
@@ -212,7 +197,7 @@ data:{
 ```
 
 POST `/api/auth/getToken` - 获取Token（登录）
-> 将会自动把 token 写进 cookie
+> 自动把 token 写进 cookie
 ```
 data:{
     "email": "邮箱",    // 三
