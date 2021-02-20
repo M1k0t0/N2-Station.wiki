@@ -12,6 +12,7 @@
 {
     "data": [
         "流名称":{
+            "id": "流名称",
             "title": "房间标题",
             "desc": "房间描述",
             "image": "图片url",
@@ -170,8 +171,7 @@ POST `/api/user/editRoom` - 修改房间信息
 ```
 {
     "action": "editRoom",
-    "status": "暂定0成功 -1存在错误",
-    "data": [ { "action": "操作", status: "原操作的返回" }, { ... } ]
+    "status": "暂定0成功 -1房间不存在 -10参数不全 -11未知错误"
 }
 ```
 
@@ -186,14 +186,14 @@ POST `/api/auth/register` - 注册用户
 ```
 data:{
     "email": "邮箱",
-    "user": "账户名",
+    "name": "账户名",
     "pass": "密码（原文）"
 }
 ```
 ```
 {
     "action": "register",
-    "status": "暂定0成功 -1邮箱已存在 -2用户名已存在 -3密码强度不足 -10参数不全 -11未知错误",
+    "status": "暂定0成功 -1邮箱已存在 -2用户名已存在 -3密码强度不足 -4邀请码错误 -10参数不全 -11未知错误",
     "token": "",
     "id": ""
 }
@@ -204,9 +204,9 @@ POST `/api/auth/getToken` - 获取Token（登录）
 ```
 data:{
     "email": "邮箱",     // 三
-    "user": "账户名",   // 选
+    "name": "账户名",   // 选
     "id": "uuid"          // 一
-    "key": "明文(密码)"
+    "pass": "明文(密码)"
 }
 ```
 ```
@@ -227,10 +227,30 @@ GET `/api/auth/destroyToken` - 使Token失效（登出）
 }
 ```
 
-POST `/api/auth/changePassword` - 更改密码
+POST `/api/auth/changeInfo` - 更改账户信息
+
 ```
 在Cookie提供有效token
+```
+```
+data:{
+    "email":"",    // 可选
+    "name":""      // 可选
+}
+```
+```
+{
+    "action": "changeInfo",
+    "status": "暂定0成功 -10参数不全 -11未知错误"
+}
+```
 
+POST `/api/auth/changePassword` - 更改密码
+
+```
+在Cookie提供有效token
+```
+```
 data: {
     "oldPass": "密码(原文)",
     "newPass": "密码(原文)"
@@ -244,3 +264,4 @@ data: {
 ```
 
 `Reset太麻烦 先设计成人工`
+
