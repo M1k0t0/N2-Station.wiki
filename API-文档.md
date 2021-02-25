@@ -114,7 +114,7 @@ data: { "id": "流名称" }
 
 > /api/user/
 
-> 此部分API都需要通过 Cookie 验证Token，如果失败返回HTTP403
+> 此部分API都需要通过 Cookie 验证Token
 > Cookie格式为 Authorization: token
 
 GET `/api/user/rooms` - 返回json格式的用户已创建的房间列表
