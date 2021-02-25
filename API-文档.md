@@ -226,7 +226,7 @@ POST `/api/auth/getToken` - 获取Token（登录）
 data:{
     "email": "邮箱",     // 三
     "name": "账户名",   // 选
-    "id": "uuid"          // 一
+    "id": "uuid",          // 一
     "pass": "明文(密码)"
 }
 ```
