@@ -45,7 +45,7 @@ data: { "id": "流名称" }
     "desc": "房间描述",
     "image": "图片url",
     "tag": ["tag的内容", "...",],
-    "status": "几个状态 暂定open / close",
+    "room_status": "几个状态 暂定open / close", // cnm都快做完了才发现重名了
     "user": {
         "id": "用户uuid",
         "name": "用户名",
@@ -101,7 +101,7 @@ data: { "id": "流名称" }
 ```
 {
     "clients": 114514, // 观看人数
-    "status": "open", // 房间开播状态
+    "room_status": "open", // 房间开播状态
     "bitrate": 1487280, // 直播码率，单位bps
     "action": "getLiveInfo",
     "status": "暂定0成功 -1房间不存在 -10参数不足 -11未知错误"
